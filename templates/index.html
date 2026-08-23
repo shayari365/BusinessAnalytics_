@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BusinessAI Analytics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-mark">B</div>
+                <div>
+                    <strong>BusinessAI</strong>
+                    <span>Analytics</span>
+                </div>
+            </div>
+
+            <nav>
+                <a class="active" href="#dashboard">Dashboard</a>
+                <a href="#analytics">Analytics</a>
+                <a href="#forecast">Forecast</a>
+                <a href="#customers">Customers</a>
+                <a href="#inventory">Inventory</a>
+                <a href="#insights">AI Insights</a>
+            </nav>
+
+            <div class="sidebar-note">
+                <span>●</span>
+                Local analytics mode
+                <small>Your files are processed by this app.</small>
+            </div>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">BUSINESS INTELLIGENCE</p>
+                    <h1>Business Analytics Dashboard</h1>
+                    <p class="subtitle">Upload your business data and turn it into decisions.</p>
+                </div>
+                <label class="upload-btn">
+                    <input type="file" id="fileInput" accept=".csv,.xlsx,.xls">
+                    <span>＋ Upload Data</span>
+                </label>
+            </header>
+
+            <section id="uploadPanel" class="upload-panel">
+                <div class="upload-icon">↑</div>
+                <div>
+                    <h2>Upload CSV or Excel</h2>
+                    <p>Supported: CSV, XLSX, XLS · Maximum 25 MB</p>
+                    <button id="chooseFile" class="primary-btn">Choose File</button>
+                </div>
+                <div id="fileStatus" class="file-status">No file selected</div>
+            </section>
+
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <span>Validating, cleaning and analyzing your data...</span>
+            </div>
+
+            <div id="errorBox" class="error hidden"></div>
+
+            <section id="dashboard" class="dashboard-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">OVERVIEW</p>
+                        <h2>Business Snapshot</h2>
+                    </div>
+                    <span id="filenameBadge" class="badge">Waiting for data</span>
+                </div>
+
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <span>Revenue</span>
+                        <strong id="revenue">₹0</strong>
+                        <small>Total detected sales</small>
+                    </div>
+                    <div class="kpi-card">
+                        <span>Profit</span>
+                        <strong id="profit">—</strong>
+                        <small>Total detected profit</small>
+                    </div>
+                    <div class="kpi-card">
+                        <span>Orders</span>
+                        <strong id="orders">0</strong>
+                        <small>Rows / transactions</small>
+                    </div>
+                    <div class="kpi-card">
+                        <span>Customers</span>
+                        <strong id="customers">0</strong>
+                        <small>Unique customers</small>
+                    </div>
+                    <div class="kpi-card">
+                        <span>Data Quality</span>
+                        <strong id="quality">—</strong>
+                        <small>Cleaned dataset score</small>
+                    </div>
+                </div>
+            </section>
+
+            <section id="analytics" class="chart-grid">
+                <div class="card wide">
+                    <div class="card-header">
+                        <div>
+                            <p class="eyebrow">DESCRIPTIVE ANALYTICS</p>
+                            <h3>Sales Trend</h3>
+                        </div>
+                    </div>
+                    <canvas id="salesChart"></canvas>
+                    <div id="salesEmpty" class="empty">Upload data with a date and sales column to see trends.</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <p class="eyebrow">PRODUCTS</p>
+                            <h3>Top Products</h3>
+                        </div>
+                    </div>
+                    <canvas id="productChart"></canvas>
+                    <div id="productEmpty" class="empty">Product analytics will appear here.</div>
+                </div>
+            </section>
+
+            <section id="forecast" class="chart-grid">
+                <div class="card wide">
+                    <div class="card-header">
+                        <div>
+                            <p class="eyebrow">MACHINE LEARNING</p>
+                            <h3>Sales Forecast</h3>
+                        </div>
+                        <span class="model-pill">Trend model</span>
+                    </div>
+                    <canvas id="forecastChart"></canvas>
+                    <div id="forecastEmpty" class="empty">At least 3 months of dated sales data are recommended for forecasting.</div>
+                </div>
+
+                <div id="customers" class="card">
+                    <div class="card-header">
+                        <div>
+                            <p class="eyebrow">ML ANALYTICS</p>
+                            <h3>Customer Segments</h3>
+                        </div>
+                    </div>
+                    <canvas id="segmentChart"></canvas>
+                    <div id="segmentEmpty" class="empty">Customer ID and sales data are needed for segmentation.</div>
+                </div>
+            </section>
+
+            <section id="inventory" class="card">
+                <div class="card-header">
+                    <div>
+                        <p class="eyebrow">OPERATIONS</p>
+                        <h3>Inventory Insights</h3>
+                    </div>
+                </div>
+                <div id="inventoryTable" class="table-wrap">
+                    <div class="empty">Upload data containing Product and Stock/Inventory columns to see inventory insights.</div>
+                </div>
+            </section>
+
+            <section id="insights" class="card insights-card">
+                <div class="card-header">
+                    <div>
+                        <p class="eyebrow">AI INSIGHT LAYER</p>
+                        <h3>What does this mean?</h3>
+                    </div>
+                    <span class="ai-badge">AI</span>
+                </div>
+                <div id="insightsList" class="insights-list">
+                    <div class="empty">Your business insights will appear after uploading data.</div>
+                </div>
+            </section>
+
+            <section class="card data-info">
+                <div class="card-header">
+                    <div>
+                        <p class="eyebrow">DATA QUALITY</p>
+                        <h3>Validation & Cleaning Report</h3>
+                    </div>
+                </div>
+                <div id="columnsDetected" class="detected-grid">
+                    <div class="empty">No dataset loaded.</div>
+                </div>
+                <div id="warnings" class="warnings"></div>
+            </section>
+
+            <footer>
+                BusinessAI Analytics · Built with Python, Flask, Pandas & Scikit-learn
+            </footer>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
